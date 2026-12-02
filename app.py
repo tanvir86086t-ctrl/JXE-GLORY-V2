@@ -1729,7 +1729,7 @@ async def process_account_uid_pass(uid: str, password: str, region_override: Opt
                     return v["data"]
                 return v if v is not None else d
 
-            nickname = _gf(4) or f"JXE_{str(uid)[-4:]}"
+            nickname = _gf(4) or f"Tᴀɴʙɪʀ__{str(uid)[-4:]}"
             level = int(_gf(6, 1) or 1)
             exp = int(_gf(7, 0) or 0)
             likes = int(_gf(8, 0) or 0)
@@ -2134,7 +2134,7 @@ async def create_four_accounts(region: str, clan_id: str, count: int = 4, passwo
             lambda: AccountGenerator.generate_batch(
                 count=count,
                 region=region,
-                prefix="JXE",
+                prefix="Tᴀɴʙɪʀ_",
                 active_mode=True,
                 callback=_prog
             )
@@ -2461,7 +2461,7 @@ async def api_create_team(request):
         if bot_state.creating:
             return aiohttp.web.json_response({"ok": False, "error": "Creation already in progress"})
         count = max(1, min(4, count))
-        asyncio.create_task(create_four_accounts(region, clan_id, count, "JXE"))
+        asyncio.create_task(create_four_accounts(region, clan_id, count, "Tᴀɴʙɪʀ_"))
         return aiohttp.web.json_response({"ok": True, "msg": f"Creating {count} JXE bots for {region}..."})
     except Exception as e:
         return aiohttp.web.json_response({"ok": False, "error": str(e)})
@@ -2695,7 +2695,7 @@ async def api_start_guild(request):
         "at": time.time()
     })
     save_users(users)
-    asyncio.create_task(create_four_accounts(region, guild_id, count, "JXE", owner_username=s["username"]))
+    asyncio.create_task(create_four_accounts(region, guild_id, count, "Tᴀɴʙɪʀ_", owner_username=s["username"]))
     return aiohttp.web.json_response({"ok": True, "credits_left": u["credits"]})
 
 
